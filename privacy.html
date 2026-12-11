@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Notepad privacy policy</title>
+  <style>
+    :root { color-scheme: light; background: #f5f3ef; color: #21232a; font: 17px/1.55 system-ui, sans-serif; }
+    main { max-width: 39rem; margin: auto; padding: 2rem 1.25rem 4rem; }
+    h1, h2 { line-height: 1.18; } h2 { margin: 1.6rem 0 .5rem; font-size: 1.15rem; }
+    p { margin: .5rem 0 1rem; } a { color: #25543d; } a:focus-visible { outline: 2px solid; }
+  </style>
+</head>
+<body><main>
+  <h1>Notepad privacy policy</h1>
+  <p>Updated December 10, 2026. This policy covers OsanGen's Notepad Chrome extension and its companion web notebook.</p>
+  <h2>Your notes</h2>
+  <p>Drafts and private notebook links stay in browser storage on the device. When you save a note, the browser encrypts its title and text. The sync service receives the encrypted note, an access credential derived from the notebook link, a note identifier and revision information. It stores the encrypted text, a notebook identifier, revision and update time so your paired devices can retrieve the latest version.</p>
+  <p>Anyone you give the private notebook link to can read and edit that notebook. Exporting a Markdown file saves a readable copy to the device you choose.</p>
+  <h2>Vault and Prompts</h2>
+  <p>The side panel can load Daily Flow's interface in preparation for opening a tool. Selecting Vault or Prompts lets Daily Flow check your session and show that tool. Daily Flow handles sign-in, second-factor verification, prompt content, and the Vault entries you choose to view or edit. The browser keeps those screens on Daily Flow's own web origin. Messages to the extension identify the selected tool and its navigation state. Passwords, verification codes and prompt text are handled inside Daily Flow.</p>
+  <h2>Services that process data</h2>
+  <p>GitHub Pages serves the notebook interface. The Notepad sync endpoint is hosted on ChatGPT Sites and uses Cloudflare Workers and D1 for requests and encrypted storage. Daily Flow uses Cloudflare and Supabase for access, authentication and its application data. These services receive the connection information needed to serve requests, such as IP addresses. If you select a private notebook link for another device, it is shared through the clipboard or sharing destination you select.</p>
+  <p>Notepad uses this information to deliver the notebook, sync notes and operate its Daily Flow tools. The extension does not sell personal data, use it for advertising, or collect the contents or history of other tabs.</p>
+  <h2>Your controls</h2>
+  <p>Clearing the relevant browser storage removes local drafts and pairing information from that device. Saved encrypted notes can still be available to paired devices. For a deletion or privacy request, contact the publisher through the Notepad listing or ask for a private contact in <a href="https://github.com/OsanGen/notepad/issues">Notepad project support</a>. Keep notebook links, personal notes, passwords and verification codes out of public support messages.</p>
+</main></body>
+</html>
