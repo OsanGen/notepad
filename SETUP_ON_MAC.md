@@ -4,12 +4,12 @@ For Codex on the destination Mac. Do the setup for the owner. Start with the pin
 
 ## Check the pin first
 
-Open the owner's existing pin, then **Saved Notes**. If **Notepad sync check** from their other Mac is present, use that note for the two-way check below. If sync and both tool tiles already work, setup is finished. If the panel asks for a private pairing link, shows only local saves, or opens its tools in a separate tab, identify its name, extension ID, version and loaded folder in Chrome. Preserve the current profile, extension folder, saved notes and draft. Preserve any unsaved editor text before reloading.
+Open the owner's existing pin, then **Saved Notes**. If **Notepad sync check** from their other Mac is present, use that note for the two-way check below. If sync, both tool tiles and the Saved Notes controls already work, setup is finished. If the panel asks for a private pairing link, shows only local saves, or opens its tools in a separate tab, identify its name, extension ID, version and loaded folder in Chrome. Preserve the current profile, extension folder, saved notes and draft. Preserve any unsaved editor text before reloading.
 
 ## Update the installed version
 
 - **Notepad**, ID `ancejogfclhniebjlldoibabhaihdcme`. Run the installer below on the folder Chrome already uses. This updates the same pin in place, including installations loaded from Downloads. Reload its card once if the files changed, reopen the pin and verify it. A newer working version can stay in place.
-- **Notepad QA**, ID `keloknphbcepnobklpbmkhjofloijobp`. Version 0.4.4 and later can copy older Mac-only saved notes into the signed-in notebook when the pin opens. If it is older and the owner’s Notepad source checkout is available, use its QA installer on the existing QA folder. In a checkout with the verified release staged, run `python3 scripts/release.py verify`, then `python3 scripts/release.py install-qa "/actual/registered/QA/folder"`. In a fresh checkout, the 0.4.4 source commit is `7358660319f8a1314f71fb1b920b12c37b9d1218`. Its documented `npm ci` and `npm run build:release` produce that release. Reopen the updated pin after Chrome loads it. The standard installer below is for **Notepad** only.
+- **Notepad QA**, ID `keloknphbcepnobklpbmkhjofloijobp`. Version 0.4.4 and later can copy older Mac-only saved notes into the signed-in notebook when the pin opens. Version 0.4.5 adds Reorder and Delete to the bundled QA panel. If the pin predates 0.4.5 and the owner’s Notepad source checkout is available, use its QA installer on the existing QA folder. In a checkout with the verified release staged, run `python3 scripts/release.py verify`, then `python3 scripts/release.py install-qa "/actual/registered/QA/folder"`. In a fresh checkout, the 0.4.5 source commit is `b3774f4cf33754ea4d137522c45b32ab66917304`. Its documented `npm ci` and `npm run build:release` produce that release. Reopen the updated pin after Chrome loads it. The standard installer below is for **Notepad** only.
 - **A different QA ID, or an older QA pin without an available QA build.** Keep the old pin and its data. Use the standard pin if it is already installed. Otherwise use the installer below with `~/Library/Application Support/OsanGen/Notepad/extension` expanded to the full path. Load that folder once in Chrome and pin **Notepad**. For any saved notes present only in QA, use the two Notepad interfaces on this Mac to copy the exact title and body into the owner's signed-in notebook. Compare existing text before copying, keep distinct edits as separate notes, and verify each new copy. Both originals and unfinished drafts remain in QA. A copy made through the editor receives a new save time.
 
 Handle installation, opening and verification for the owner wherever Chrome permits. If Chrome requires an owner confirmation, request only the specific click. If the private notebook asks for authentication, the owner uses their usual ChatGPT account in this Chrome profile. Return to the pin after sign-in. [Chrome's unpacked extension guide](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked)
@@ -18,13 +18,14 @@ Handle installation, opening and verification for the owner wherever Chrome perm
 
 1. Open **Saved Notes** in the pin and the [owner's account notebook](https://osan-notepad.oscarsangenai.chatgpt.site/) in a second view. The second view is for verification. Use **Notepad sync check** if present, or a single clearly named test note. Keep personal note contents out of reports.
 2. Save a temporary line in that test note from the pin. Check that the other view receives it. Restore the test note's original text from the second view and verify that the pin picks up the edit. Normal saves and edits sync automatically. Unfinished drafts stay on the device where they were typed.
-3. Check that **Vault** and **Prompts** open inside the pin and **Back** returns to Notepad. The usual Daily Flow sign-in or Duo screen is sufficient to verify navigation. Leave the owner in their Chrome sidebar. Report whether the existing pin needed an update, whether previous saves were recovered, and which two views actually synced.
+3. Choose **Reorder** in Saved Notes. Use two disposable notes to check that an arrow changes their order in both views. Tap the red **×** on one disposable note, pause, then tap again to confirm. Verify that the deletion persists in both views after reopening, then remove the other disposable note.
+4. Check that **Vault** and **Prompts** open inside the pin and **Back** returns to Notepad. The usual Daily Flow sign-in or Duo screen is sufficient to verify navigation. Leave the owner in their Chrome sidebar. Report whether the existing pin needed an update, whether previous saves were recovered, and which two views actually synced.
 
 ## Installer for Codex
 
 For a fresh install, invoke the block as `python3 install_notepad.py "$HOME/Library/Application Support/OsanGen/Notepad/extension"`. For an existing release pin, pass the path Chrome shows for it.
 
-If this Mac has no working Python 3, Codex can do the same one-time install with the built-in macOS tools. Download the [verified 0.4.4 release](https://raw.githubusercontent.com/OsanGen/notepad/74ab7623cde1e2a6274b94446a910868a3e31c2d/notepad-for-chrome.zip) to a temporary directory using `/usr/bin/curl -fL`. Verify the SHA-256 with `/usr/bin/shasum -a 256`: `0bef750a031829a805160ac0dbed5e3c6281067b024ee1cffc12d3474479871a`. Stop if it differs. Extract with `/usr/bin/ditto -x -k`. The package folder is **Notepad for Chrome**. Back up package files you replace in the registered folder. Keep unrelated files and any newer installed release. Then run the sidebar verification above.
+If this Mac has no working Python 3, Codex can do the same one-time install with the built-in macOS tools. Download the [verified 0.4.5 release](https://raw.githubusercontent.com/OsanGen/notepad/256857dd0bda951759d54e12c272c58fafc0be7d/notepad-for-chrome.zip) to a temporary directory using `/usr/bin/curl -fL`. Verify the SHA-256 with `/usr/bin/shasum -a 256`: `db5bfb5025be72358c401670cbbfab42c0bb46a9301a9de10e2923b690a14426`. Stop if it differs. Extract with `/usr/bin/ditto -x -k`. The package folder is **Notepad for Chrome**. Back up package files you replace in the registered folder. Keep unrelated files and any newer installed release. Then run the sidebar verification above.
 
 ```python
 import base64
@@ -43,8 +44,8 @@ from zipfile import ZipFile
 EXTENSION_ID = "ancejogfclhniebjlldoibabhaihdcme"
 PACKAGE = "notepad-for-chrome.zip"
 PREFIX = "Notepad for Chrome/"
-BASELINE_SHA256 = "0bef750a031829a805160ac0dbed5e3c6281067b024ee1cffc12d3474479871a"
-BASELINE_COMMIT = "74ab7623cde1e2a6274b94446a910868a3e31c2d"
+BASELINE_SHA256 = "db5bfb5025be72358c401670cbbfab42c0bb46a9301a9de10e2923b690a14426"
+BASELINE_COMMIT = "256857dd0bda951759d54e12c272c58fafc0be7d"
 
 
 def require(ok, reason):
@@ -71,7 +72,7 @@ def release():
         url = "https://raw.githubusercontent.com/OsanGen/notepad/" + BASELINE_COMMIT + "/" + PACKAGE
         data = download(url)
         require(hashlib.sha256(data).hexdigest() == BASELINE_SHA256, "Fallback checksum failed.")
-        print("Using the verified 0.4.4 release because the release lookup was unavailable.")
+        print("Using the verified 0.4.5 release because the release lookup was unavailable.")
         return data
 
 
@@ -95,9 +96,9 @@ def install(target, data):
             files[name] = archive.read(entry)
     manifest = json.loads(files["manifest.json"])
     new = version(manifest)
-    require(new >= (0, 4, 4, 0), "The release predates automatic account sync.")
-    if new == (0, 4, 4, 0):
-        require(hashlib.sha256(data).hexdigest() == BASELINE_SHA256, "0.4.4 checksum failed.")
+    require(new >= (0, 4, 5, 0), "The release predates Saved Notes reordering and deletion.")
+    if new == (0, 4, 5, 0):
+        require(hashlib.sha256(data).hexdigest() == BASELINE_SHA256, "0.4.5 checksum failed.")
     require(manifest["side_panel"]["default_path"] in files
             and manifest["background"]["service_worker"] in files, "Missing Chrome entry point.")
     if target.exists():
