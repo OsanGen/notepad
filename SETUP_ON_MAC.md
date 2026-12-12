@@ -15,7 +15,7 @@ For a future change to the Chrome extension files themselves, Codex can run this
 
 For a fresh install, invoke the block as `python3 install_notepad.py "$HOME/Library/Application Support/OsanGen/Notepad/extension"`. For an existing release pin, pass the path Chrome shows for it.
 
-If this Mac has no working Python 3, Codex can do the same one-time install with the built-in macOS tools. Download the [verified 0.4.3 release](https://raw.githubusercontent.com/OsanGen/notepad/832b2b7e19663d3cd04c8e24f65dfd7c16ef8062/notepad-for-chrome.zip) to a temporary directory using `/usr/bin/curl -fL`. Verify the SHA-256 with `/usr/bin/shasum -a 256`: `92ac19c0fc754f34391b038f13356cb1885db302ff7963dca277d6b14c82195d`. Stop if it differs. Extract with `/usr/bin/ditto -x -k`. The package folder is **Notepad for Chrome**. Apply steps 1 through 6, keeping the target folder in place, backing up any package files replaced and keeping unrelated files. Keep an existing newer release.
+If this Mac has no working Python 3, Codex can do the same one-time install with the built-in macOS tools. Download the [verified 0.4.4 release](https://raw.githubusercontent.com/OsanGen/notepad/74ab7623cde1e2a6274b94446a910868a3e31c2d/notepad-for-chrome.zip) to a temporary directory using `/usr/bin/curl -fL`. Verify the SHA-256 with `/usr/bin/shasum -a 256`: `0bef750a031829a805160ac0dbed5e3c6281067b024ee1cffc12d3474479871a`. Stop if it differs. Extract with `/usr/bin/ditto -x -k`. The package folder is **Notepad for Chrome**. Apply steps 1 through 6, keeping the target folder in place, backing up any package files replaced and keeping unrelated files. Keep an existing newer release.
 
 ```python
 import base64
@@ -34,8 +34,8 @@ from zipfile import ZipFile
 EXTENSION_ID = "ancejogfclhniebjlldoibabhaihdcme"
 PACKAGE = "notepad-for-chrome.zip"
 PREFIX = "Notepad for Chrome/"
-BASELINE_SHA256 = "92ac19c0fc754f34391b038f13356cb1885db302ff7963dca277d6b14c82195d"
-BASELINE_COMMIT = "832b2b7e19663d3cd04c8e24f65dfd7c16ef8062"
+BASELINE_SHA256 = "0bef750a031829a805160ac0dbed5e3c6281067b024ee1cffc12d3474479871a"
+BASELINE_COMMIT = "74ab7623cde1e2a6274b94446a910868a3e31c2d"
 
 
 def require(ok, reason):
@@ -62,7 +62,7 @@ def release():
         url = "https://raw.githubusercontent.com/OsanGen/notepad/" + BASELINE_COMMIT + "/" + PACKAGE
         data = download(url)
         require(hashlib.sha256(data).hexdigest() == BASELINE_SHA256, "Fallback checksum failed.")
-        print("Using the verified 0.4.3 release because the release lookup was unavailable.")
+        print("Using the verified 0.4.4 release because the release lookup was unavailable.")
         return data
 
 
@@ -86,9 +86,9 @@ def install(target, data):
             files[name] = archive.read(entry)
     manifest = json.loads(files["manifest.json"])
     new = version(manifest)
-    require(new >= (0, 4, 3, 0), "The release predates shared-notebook setup.")
-    if new == (0, 4, 3, 0):
-        require(hashlib.sha256(data).hexdigest() == BASELINE_SHA256, "0.4.3 checksum failed.")
+    require(new >= (0, 4, 4, 0), "The release predates automatic account sync.")
+    if new == (0, 4, 4, 0):
+        require(hashlib.sha256(data).hexdigest() == BASELINE_SHA256, "0.4.4 checksum failed.")
     require(manifest["side_panel"]["default_path"] in files
             and manifest["background"]["service_worker"] in files, "Missing Chrome entry point.")
     if target.exists():
