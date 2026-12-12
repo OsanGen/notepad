@@ -2,7 +2,9 @@
 
 [Open Notepad](https://osangen.github.io/notepad/) in a desktop or mobile browser. Choose **New Note** to write, then **Save** or **Save & Download .md**. Your notes are under **Saved Notes**.
 
-To open the same notebook on another device, choose **Sync devices**, copy or share your private link, and open it once there. Keep that link somewhere private so you can recover the notebook after clearing browser data. Anyone holding it can read and edit the notebook.
+On the device with your notes, choose **Sync devices** and copy your private link. Open it once on your phone or paste it into **Connect notebook** in the other Chrome pin. When a device already has its own notes, choose **Connect and bring my saved notes**. You keep the originals and future saves appear on all connected devices. Choose **Create my first notebook** only on the first device. Keep the private link somewhere safe. Anyone holding it can read and edit that notebook.
+
+If you used the older **Notepad QA** pin, version 0.4.3 can bring its saved notes into the same library. On the Mac with those notes, choose **Start a shared notebook with my Mac notes**, or connect to the notebook you already use on your phone. The previous notes and drafts stay available on that Mac.
 
 GitHub Pages serves the interface. The browser encrypts note titles and bodies before uploading them and decrypts them on paired devices. Saved changes appear in other open views. Unfinished drafts stay on the current device.
 
