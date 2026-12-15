@@ -3,21 +3,26 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#f5f3ef">
+    <meta name="theme-color" content="#ffffff">
     <title>Notepad</title>
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://osan-notepad-sync.oscarsangenai.chatgpt.site https://osan-notepad.oscarsangenai.chatgpt.site; frame-src https://osan-notepad.oscarsangenai.chatgpt.site https://osangen.github.io; base-uri 'none'; form-action 'none'; object-src 'none'">
     <link rel="icon" href="./icon-128.png"><link rel="apple-touch-icon" href="./icon-128.png">
-    <link rel="stylesheet" href="./notepad-be8f25c8a0ac.css">
+    <link rel="stylesheet" href="./notepad-51d84b10310a.css">
   </head>
   <body>
     <main class="notepad" id="notepad" aria-busy="true">
       <header class="page-header">
         <div class="header-leading">
           <button class="icon-button back-button" type="button" aria-label="Back" hidden>
-            <span class="glyph glyph-back" aria-hidden="true"></span>
+            <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
           </button>
-          <span class="brand-mark" aria-hidden="true"><span class="glyph glyph-notepad"></span></span>
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="glyph" viewBox="0 0 24 24">
+              <rect x="4" y="4" width="16" height="18" rx="3" fill="var(--paper)"/>
+              <path d="M8 2v4m8-4v4M8 11h8m-8 4h5"/>
+            </svg>
+          </span>
           <h1>Notepad</h1>
         </div>
         <button class="text-button account-button" type="button" aria-label="Sign out" hidden>Sign out</button>
@@ -26,6 +31,6 @@
       <div class="screen" id="screen">Loading…</div>
     </main>
     <noscript>Enable JavaScript to open your notebook.</noscript>
-    <script type="module" src="./notepad-1c7e8860a1a4.js"></script>
+    <script type="module" src="./notepad-ee8d56d2882d.js"></script>
   </body>
 </html>
